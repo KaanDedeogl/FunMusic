@@ -18,7 +18,7 @@ export TOKENIZERS_PARALLELISM=False
 
 model_name="InspireMusic-Base"
 pretrained_model_dir=../../pretrained_models/${model_name}
-dataset_name=musiccaps_dev
+dataset_name=samples
 
 # inference normal mode
 echo "Run inference."
@@ -34,8 +34,8 @@ for task in 'text-to-music' 'continuation'; do
       --wavtokenizer $pretrained_model_dir/wavtokenizer \
       --chorus verse \
       --output_sample_rate 48000 \
-      --min_generate_audio_seconds 5 \
-      --max_generate_audio_seconds 30 \
+      --min_generate_audio_seconds 5.0 \
+      --max_generate_audio_seconds 30.0 \
       --result_dir `pwd`/exp/${model_name}/${task}_${expr_name}
 #   if use InspireMusic-xxxx-24kHz model, please set output sample rate to 24kHz
 #      --output_sample_rate 24000 \
